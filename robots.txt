@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://beatrizgomesidiomas.agenciaalpi.com.br/sitemap.xml

@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beatriz Gomes Idiomas | Inglês online para adultos, com foco em conversação</title>
+<meta name="description" content="Escola de inglês online para adultos. Aulas ao vivo, individuais ou em turmas de no máximo 4 alunos, com foco em conversação desde a primeira aula.">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<style>
+:root {
+  --folha: #f4ede3;
+  --tinta: #2e2b29;
+  --suave: #5e5852;
+  --salvia: #a1ab8f;
+  --logo: #8d957e;
+  --verde: #4a5340;
+  --verde-esc: #3a4232;
+  --cacau: #5a3e29;
+  --cinza: #c9c3bc;
+  --linha: #ddd3c4;
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; scroll-padding-top: 24px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: #fff; color: var(--tinta); font-family: "Crimson Pro", Georgia, serif; font-size: 1.25rem; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+img, svg { display: block; max-width: 100%; }
+a { color: var(--verde); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+a:hover { color: var(--cacau); }
+p { margin: 0 0 1em; }
+h1, h2, h3 { margin: 0; font-weight: 600; line-height: 1.15; color: var(--tinta); }
+:focus-visible { outline: 2px solid var(--cacau); outline-offset: 3px; }
+.sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* barra de cima, fora da folha */
+.barra { max-width: 1080px; margin: 0 auto; padding: 20px 24px; display: flex; align-items: center; gap: 24px; }
+.barra__marca { display: flex; align-items: center; gap: 10px; color: var(--tinta); text-decoration: none; font-weight: 600; font-size: 1.15rem; margin-right: auto; }
+.barra__marca svg { width: 32px; height: 32px; }
+.barra nav { display: flex; gap: 22px; font-size: 1.05rem; }
+.barra nav a { color: var(--tinta); text-decoration: none; }
+.barra nav a:hover { text-decoration: underline; color: var(--tinta); }
+.barra__cta { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 18px; border: 1px solid var(--verde); border-radius: 3px; color: var(--verde); text-decoration: none; font-weight: 600; font-size: 1.05rem; white-space: nowrap; }
+.barra__cta:hover { background: var(--verde); color: #fff; }
+
+/* folhas */
+.folha { position: relative; max-width: 820px; margin: 24px auto 56px; padding: 72px 88px 80px; background: var(--folha); box-shadow: 0 1px 2px rgba(46,43,41,.08), 0 18px 40px -24px rgba(46,43,41,.28); }
+.timbre { text-align: center; padding-bottom: 26px; margin-bottom: 44px; border-bottom: 1px solid var(--salvia); }
+.timbre svg { width: 58px; height: 58px; margin: 0 auto 14px; }
+.timbre__nome { margin: 0; font-variant: small-caps; font-size: 1.5rem; font-weight: 600; letter-spacing: .03em; }
+.timbre__linha { margin: 2px 0 0; font-size: 1.05rem; color: var(--suave); }
+
+.carta h1 { font-size: clamp(2.2rem, 5vw, 3rem); font-weight: 500; line-height: 1.08; margin-bottom: 36px; max-width: 16ch; }
+.carta h2 { font-size: 1.55rem; margin: 44px 0 14px; }
+.carta .ola { font-size: 1.4rem; margin-bottom: .8em; }
+.retrato { float: right; width: 230px; margin: 6px 0 18px 36px; }
+.retrato picture { display: block; }
+.retrato img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 47% 34%; }
+.retrato figcaption { margin-top: 8px; font-size: 1rem; line-height: 1.35; color: var(--suave); }
+.carta h2 { clear: both; }
+.habilidades { margin: 0 0 1em; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--linha); border-bottom: 1px solid var(--linha); }
+.habilidades li { padding: 12px 6px; text-align: center; }
+.habilidades li + li { border-left: 1px solid var(--linha); }
+.habilidades span { display: block; font-size: 1.45rem; font-weight: 600; line-height: 1.1; }
+.habilidades small { font-size: 1rem; color: var(--suave); }
+.lista { margin: 0 0 1em; padding: 0; list-style: none; }
+.lista li { position: relative; padding-left: 26px; margin-bottom: 6px; }
+.lista li::before { content: ""; position: absolute; left: 2px; top: .8em; width: 12px; height: 1px; background: var(--tinta); }
+.niveis { width: 100%; border-collapse: collapse; margin: 6px 0 1.2em; font-size: 1.1rem; }
+.niveis th, .niveis td { text-align: left; vertical-align: top; padding: 9px 12px 9px 0; border-bottom: 1px solid var(--linha); }
+.niveis th { font-weight: 600; width: 34%; }
+.niveis caption { text-align: left; font-weight: 600; padding-bottom: 6px; }
+.experimental { margin: 1.4em 0; padding: 18px 22px; border-left: 3px solid var(--salvia); background: rgba(161,171,143,.16); }
+.experimental p { margin: 0 0 12px; }
+.botao { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 10px 22px; border: 1px solid var(--verde); border-radius: 3px; background: var(--verde); color: #f4ede3; font-family: inherit; font-size: 1.1rem; font-weight: 600; text-decoration: none; cursor: pointer; }
+.botao:hover { background: var(--verde-esc); border-color: var(--verde-esc); color: #fff; }
+.botao--linha { background: transparent; color: var(--verde); }
+.botao--linha:hover { background: var(--verde); color: #fff; }
+.despedida { margin-top: 44px; }
+.assinatura { font-family: "Mrs Saint Delafield", cursive; font-size: 4rem; line-height: 1; color: var(--cacau); margin: 6px 0 4px; }
+.despedida__nome { font-size: 1.05rem; color: var(--suave); line-height: 1.4; margin: 0; }
+.ps { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--linha); font-size: 1.12rem; }
+
+/* anexos */
+.anexo { margin-top: 0; padding-top: 64px; }
+.anexo::before { content: ""; position: absolute; top: -16px; left: 56px; width: 20px; height: 60px; border: 2px solid #8f8982; border-radius: 10px; }
+.anexo::after { content: ""; position: absolute; top: -6px; left: 61px; width: 10px; height: 40px; border: 2px solid #8f8982; border-top: 0; border-radius: 0 0 6px 6px; }
+.anexo h2 { font-size: clamp(1.8rem, 4vw, 2.3rem); font-weight: 500; margin: 0 0 10px; }
+.anexo__intro { color: var(--suave); margin-bottom: 32px; }
+
+.planos { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border-top: 1px solid var(--tinta); }
+.plano { padding: 26px 28px 8px 0; display: flex; flex-direction: column; }
+.plano + .plano { padding-left: 28px; padding-right: 0; border-left: 1px solid var(--linha); }
+.plano h3 { font-size: 1.7rem; }
+.plano__desc { color: var(--suave); margin: 2px 0 14px; }
+.preco { margin: 0 0 16px; font-size: 1.05rem; color: var(--suave); }
+.preco strong { display: block; font-size: 3.2rem; line-height: 1; font-weight: 500; color: var(--tinta); }
+.plano .lista { flex: 1; font-size: 1.12rem; }
+.plano .botao { align-self: flex-start; }
+.condicoes { margin-top: 30px; padding-top: 18px; border-top: 1px solid var(--linha); font-size: 1.1rem; }
+.condicoes p { margin-bottom: .5em; }
+
+.faq { border-top: 1px solid var(--linha); }
+.faq details { border-bottom: 1px solid var(--linha); }
+.faq summary { cursor: pointer; list-style: none; position: relative; padding: 14px 36px 14px 0; font-weight: 600; font-size: 1.2rem; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; position: absolute; right: 4px; top: 12px; font-size: 1.5rem; font-weight: 400; color: var(--verde); }
+.faq details[open] summary::after { content: "\2212"; }
+.faq details p { padding: 0 0 16px; margin: 0; color: var(--suave); }
+
+.ficha { margin-top: 8px; }
+fieldset { border: 0; margin: 0 0 30px; padding: 0; min-width: 0; }
+legend { font-weight: 600; font-size: 1.25rem; padding: 0; margin-bottom: 10px; }
+.radios label { display: flex; align-items: flex-start; gap: 12px; padding: 8px 0; cursor: pointer; }
+.radios input { accent-color: var(--verde); width: 18px; height: 18px; margin: 6px 0 0; flex: none; }
+.etapa { margin: 0 0 18px; font-size: 1.05rem; color: var(--suave); }
+.campo { margin-bottom: 22px; }
+.campo label { display: block; font-weight: 600; margin-bottom: 2px; }
+.campo input, .campo textarea { width: 100%; min-width: 0; padding: 8px 2px; border: 0; border-bottom: 1px solid var(--tinta); background: transparent; font: inherit; color: var(--tinta); border-radius: 0; }
+.campo textarea { resize: vertical; min-height: 84px; border: 1px solid var(--cinza); padding: 8px 10px; background: rgba(255,255,255,.5); }
+.campo input:focus, .campo textarea:focus { outline: none; border-color: var(--verde); box-shadow: 0 2px 0 0 var(--salvia); }
+.duas { display: grid; grid-template-columns: minmax(0, 1fr) 150px; gap: 0 24px; }
+.ficha__aviso { margin-top: 16px; font-size: 1rem; color: var(--suave); }
+
+/* rodapé */
+.rodape { text-align: center; padding: 8px 24px 36px; color: var(--suave); font-size: 1.05rem; }
+.rodape svg { width: 36px; height: 36px; margin: 0 auto 10px; }
+.rodape__nome { color: var(--tinta); font-weight: 600; margin: 0; }
+.rodape p { margin: 0 0 4px; }
+.rodape a { color: var(--tinta); }
+
+@media (max-width: 860px) {
+  .barra nav { display: none; }
+  .folha { margin: 12px 12px 40px; padding: 48px 24px 52px; }
+  .timbre { margin-bottom: 32px; }
+  .anexo { padding-top: 52px; }
+  .anexo::before { left: 30px; }
+  .anexo::after { left: 35px; }
+  .planos { grid-template-columns: minmax(0, 1fr); }
+  .plano, .plano + .plano { padding: 24px 0 16px; border-left: 0; }
+  .plano + .plano { border-top: 1px solid var(--linha); }
+  .habilidades { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .habilidades li:nth-child(3) { border-left: 0; }
+  .habilidades li:nth-child(n+3) { border-top: 1px solid var(--linha); }
+}
+@media (max-width: 480px) {
+  body { font-size: 1.15rem; }
+  .barra { padding: 14px 16px; gap: 12px; }
+  .barra__marca { font-size: 1.02rem; }
+  .barra__cta { padding: 6px 12px; font-size: 1rem; }
+  .folha { margin: 8px 8px 32px; padding: 40px 18px 44px; }
+  .duas { grid-template-columns: minmax(0, 1fr); }
+  .retrato { float: none; width: auto; margin: 0 0 22px; display: flex; align-items: center; gap: 14px; }
+  .retrato picture { flex: none; width: 120px; }
+  .retrato figcaption { margin: 0; }
+  .timbre__linha span { display: block; }
+  .timbre__linha .ponto { display: none; }
+  .assinatura { font-size: 3.4rem; }
+  .botao { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+<style id="alpi-credito-css">.alpi-credito{position:relative;z-index:1;box-sizing:border-box;width:100%;max-width:1240px;margin:28px auto 0;padding:0 20px;display:flex;justify-content:center;text-align:center}.alpi-credito .alpi-credito__link{display:inline-flex;align-items:center;gap:9px;min-height:44px;margin:0;padding:0;font-family:inherit;font-size:13.5px;font-weight:500;line-height:1.3;letter-spacing:.01em;color:inherit;text-decoration:none;background:none;border:0;box-shadow:none}.alpi-credito .alpi-credito__selo{display:inline-flex;align-items:center;padding:5px 11px;border-radius:999px;background:#0c0c0e;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);transition:box-shadow .2s,transform .2s}.alpi-credito .alpi-credito__logo{display:block;width:auto;height:17px;color:inherit}.alpi-credito .alpi-credito__link:hover .alpi-credito__selo{box-shadow:inset 0 0 0 1px #d7fd62;transform:translateY(-1px)}.alpi-credito .alpi-credito__link:hover .alpi-credito__txt{text-decoration:underline;text-underline-offset:3px}.alpi-credito .alpi-credito__link:focus-visible{outline:2px solid currentColor;outline-offset:4px;border-radius:6px}@media (prefers-reduced-motion:reduce){.alpi-credito .alpi-credito__selo{transition:none}.alpi-credito .alpi-credito__link:hover .alpi-credito__selo{transform:none}}</style>
+</head>
+<body>
+
+<header class="barra">
+  <a class="barra__marca" href="#topo" aria-label="Beatriz Gomes Idiomas, início">
+    <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#simbolo"/></svg>
+    <span>Beatriz Gomes Idiomas</span>
+  </a>
+  <nav aria-label="Seções">
+    <a href="#aulas">As aulas</a>
+    <a href="#planos">Planos</a>
+    <a href="#duvidas">Dúvidas</a>
+  </nav>
+  <a class="barra__cta" href="#formulario">Formulário</a>
+</header>
+
+<main>
+  <article class="folha carta" id="topo">
+    <header class="timbre">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#simbolo"/></svg>
+      <p class="timbre__nome">Beatriz Gomes Idiomas</p>
+      <p class="timbre__linha"><span>Escola de inglês para adultos</span><span class="ponto" aria-hidden="true"> · </span><span>aulas online e ao vivo</span></p>
+    </header>
+
+    <h1>Inglês para conversar desde a primeira aula.</h1>
+
+    <figure class="retrato">
+      <picture>
+        <source srcset="img/beatriz.webp" type="image/webp">
+        <img src="img/beatriz.jpg" width="900" height="900" alt="Beatriz Gomes sorrindo" loading="eager">
+      </picture>
+      <figcaption>Beatriz Gomes, professora de inglês há 10 anos.</figcaption>
+    </figure>
+    <p class="ola">Olá!</p>
+    <p>Se você chegou até aqui, o inglês provavelmente já é um objetivo importante para você: seja para começar do zero, seja para finalmente destravar a conversação.</p>
+    <p id="escola">Eu sou a Beatriz e ensino inglês na prática há 10 anos. A escola que leva o meu nome existe há 3: hoje são mais de 30 alunos, em aulas individuais ou em turmas de no máximo 4 pessoas, sempre online e ao vivo. Turma pequena é o que garante tempo de fala para cada um, correção na hora e uma professora que sabe exatamente onde você está.</p>
+
+    <h2 id="aulas">Como são as aulas</h2>
+    <p>Uma aula por semana, com 1 hora de duração. O foco é a conversação desde o início, mesmo para quem está começando agora. A gramática entra de forma contextualizada, sempre a partir de temas do dia a dia, para você usar o inglês na prática e não só decorar regras.</p>
+    <p>Em toda aula, as quatro habilidades do idioma são trabalhadas juntas:</p>
+    <ul class="habilidades">
+      <li><span lang="en">Speaking</span><small>fala</small></li>
+      <li><span lang="en">Listening</span><small>escuta</small></li>
+      <li><span lang="en">Reading</span><small>leitura</small></li>
+      <li><span lang="en">Writing</span><small>escrita</small></li>
+    </ul>
+    <p>Tudo acontece com orientação, estrutura e acompanhamento, respeitando o ritmo de cada aluno e criando um ambiente seguro para errar, testar e evoluir.</p>
+
+    <h2>O que vem junto com as aulas</h2>
+    <p>Além da aula ao vivo, todo aluno recebe, já incluído na mensalidade:</p>
+    <ul class="lista">
+      <li>material didático;</li>
+      <li>acesso à plataforma e ao app da escola, com conteúdo extra de listening, speaking, reading e writing;</li>
+      <li>aulas extras de gramática gravadas, na plataforma;</li>
+      <li>o caderno do aluno digital;</li>
+      <li>atividades de revisão entre uma aula e outra;</li>
+      <li>atividades extras no Notion;</li>
+      <li>feedback constante sobre a sua evolução.</li>
+    </ul>
+
+    <h2 id="para-quem">Para quem são as aulas</h2>
+    <p>As aulas são pensadas para adultos que:</p>
+    <ul class="lista">
+      <li>querem começar do zero e já sair falando, sem decorar regras;</li>
+      <li>estudaram antes, entendem bastante, mas travam na hora de conversar;</li>
+      <li>precisam do inglês para viajar, crescer na carreira, estudar fora ou realizar outro sonho;</li>
+      <li>preferem turma pequena ou aula individual, com alguém acompanhando de perto;</li>
+      <li>querem um compromisso possível: uma aula por semana e atividades que cabem na rotina.</li>
+    </ul>
+    <table class="niveis">
+      <caption>Em que nível você está?</caption>
+      <tbody>
+        <tr><th scope="row">Iniciante</th><td>Estou começando do zero.</td></tr>
+        <tr><th scope="row">Básico</th><td>Já entendo algumas coisas e me comunico um pouco.</td></tr>
+        <tr><th scope="row">Intermediário</th><td>Falo várias coisas, mas preciso de mais confiança.</td></tr>
+      </tbody>
+    </table>
+    <p>Não sabe? Tudo bem. O nivelamento gratuito mostra exatamente onde você está.</p>
+
+    <h2 id="como-comecar">Como começar</h2>
+    <p>Preencher o formulário de interesse não é se matricular. Depois que você envia, eu te chamo no WhatsApp para marcarmos uma reunião de alinhamento: mostro como são as aulas e conheço o seu perfil e o seu histórico com o inglês. Em seguida fazemos o nivelamento gratuito, para saber onde você está e por onde começar.</p>
+    <div class="experimental" id="aula-experimental">
+      <p><strong>Aula experimental.</strong> Quer sentir como é uma aula antes de decidir? Escolha <em>Aula experimental</em> no formulário e combinamos tudo pelo WhatsApp.</p>
+      <a class="botao" href="#formulario">Quero uma aula experimental</a>
+    </div>
+
+    <div class="despedida">
+      <p>Vai ser um prazer conversar com você.</p>
+      <p>Um abraço,</p>
+      <p class="assinatura" aria-hidden="true">Beatriz Gomes</p>
+      <p class="despedida__nome"><span class="sr">Beatriz Gomes, </span>Beatriz Gomes Idiomas</p>
+    </div>
+
+    <p class="ps" id="instagram"><strong>P.S.</strong> A escola também está no Instagram: <a href="https://www.instagram.com/teacher.beatrizgomes/" target="_blank" rel="noopener">@teacher.beatrizgomes<span class="sr"> (abre em nova aba)</span></a>.</p>
+  </article>
+
+  <section class="folha anexo" id="planos" aria-labelledby="t-planos">
+    <h2 id="t-planos">Anexo 1: Planos e valores</h2>
+    <p class="anexo__intro">Mensalidade fixa, uma aula por semana e tudo incluído.</p>
+    <div class="planos">
+      <div class="plano">
+        <h3>Em grupo</h3>
+        <p class="plano__desc">Turma de no máximo 4 alunos</p>
+        <p class="preco"><strong>R$ 319</strong>por mês, por aluno</p>
+        <ul class="lista">
+          <li>1 aula por semana, ao vivo, com 1 hora</li>
+          <li>no máximo 4 alunos por turma</li>
+          <li>material didático</li>
+          <li>plataforma e app da escola</li>
+          <li>aulas extras de gramática gravadas</li>
+          <li>caderno do aluno digital</li>
+          <li>revisões entre as aulas e extras no Notion</li>
+          <li>feedback constante</li>
+        </ul>
+        <a class="botao botao--linha" href="#formulario">Quero estudar em grupo</a>
+      </div>
+      <div class="plano">
+        <h3>Individual</h3>
+        <p class="plano__desc">Aula VIP, só você e a professora</p>
+        <p class="preco"><strong>R$ 549</strong>por mês</p>
+        <ul class="lista">
+          <li>1 aula por semana, ao vivo, com 1 hora</li>
+          <li>aula só sua, no seu ritmo</li>
+          <li>material didático</li>
+          <li>plataforma e app da escola</li>
+          <li>aulas extras de gramática gravadas</li>
+          <li>caderno do aluno digital</li>
+          <li>revisões entre as aulas e extras no Notion</li>
+          <li>feedback constante</li>
+        </ul>
+        <a class="botao botao--linha" href="#formulario">Quero aulas individuais</a>
+      </div>
+    </div>
+    <div class="condicoes">
+      <p><strong>Sem fidelidade e sem multa.</strong> Para encerrar, basta avisar com 1 mês de antecedência (o mês do aviso é pago).</p>
+      <p><strong>Pagamento mensal por Pix ou boleto.</strong> Não precisa de cartão de crédito.</p>
+      <p><strong>Nivelamento gratuito</strong> antes de começar.</p>
+    </div>
+  </section>
+
+  <section class="folha anexo" id="duvidas" aria-labelledby="t-duvidas">
+    <h2 id="t-duvidas">Anexo 2: Perguntas frequentes</h2>
+    <p class="anexo__intro">Não achou a sua? Escolha <em>Tirar uma dúvida</em> no formulário e a resposta chega pelo WhatsApp.</p>
+    <div class="faq">
+      <details><summary>Preencher o formulário já é a matrícula?</summary><p>Não. Depois do formulário, a Beatriz te chama no WhatsApp para marcar uma reunião de alinhamento. É nessa conversa que ela mostra como são as aulas e conhece seu perfil e seu histórico com o inglês.</p></details>
+      <details><summary>Nunca estudei inglês. Posso começar mesmo assim?</summary><p>Pode. As aulas são focadas em conversação desde o início, mesmo para quem está começando agora, sempre com orientação e estrutura.</p></details>
+      <details><summary>Como eu sei qual é o meu nível?</summary><p>Antes de começar, você faz um nivelamento gratuito. Ele mostra onde você está e por onde começar.</p></details>
+      <details><summary>Como funcionam as aulas?</summary><p>É uma aula por semana, com 1 hora de duração, online e ao vivo, individual ou em turma de no máximo 4 alunos. As aulas têm foco em conversação e trabalham fala, escuta, leitura e escrita de forma integrada.</p></details>
+      <details><summary>O que está incluído na mensalidade?</summary><p>Material didático, plataforma e app da escola com conteúdo extra, aulas extras de gramática gravadas, caderno do aluno digital, atividades de revisão entre as aulas, atividades extras no Notion e feedback constante.</p></details>
+      <details><summary>Quais são os dias e horários?</summary><p>No formulário você marca os dias e horários que funcionam para você, de segunda a sábado, entre 8h e 20h. Na conversa pelo WhatsApp, a Beatriz apresenta as opções disponíveis.</p></details>
+      <details><summary>E se não tiver vaga no horário que eu quero?</summary><p>Você pode entrar na lista de espera. É só escolher Lista de espera no formulário.</p></details>
+      <details><summary>Tem fidelidade ou multa?</summary><p>Não. Se precisar encerrar, basta avisar com 1 mês de antecedência. O mês do aviso é pago normalmente.</p></details>
+      <details><summary>Quais são as formas de pagamento?</summary><p>Pix ou boleto bancário, enviado todo mês. Não é preciso ter cartão de crédito.</p></details>
+      <details><summary>As aulas são para crianças ou adolescentes?</summary><p>Não. As aulas da escola são pensadas para adultos.</p></details>
+    </div>
+  </section>
+
+  <section class="folha anexo" id="formulario" aria-labelledby="t-form">
+    <h2 id="t-form">Anexo 3: Formulário de interesse</h2>
+    <p class="anexo__intro">Preencher não é se matricular. Ao enviar, suas respostas vão direto para o WhatsApp da Beatriz, e ela te chama para conversar, tirar dúvidas e marcar o nivelamento gratuito.</p>
+    <form class="ficha" action="#" onsubmit="return false">
+      <fieldset class="radios">
+        <legend>O que você quer fazer?</legend>
+        <label><input type="radio" name="tipo" value="experimental"> Agendar uma aula experimental</label>
+        <label><input type="radio" name="tipo" value="nivel"> Fazer o teste de nível</label>
+        <label><input type="radio" name="tipo" value="espera"> Entrar na lista de espera</label>
+        <label><input type="radio" name="tipo" value="duvida"> Tirar uma dúvida</label>
+      </fieldset>
+      <p class="etapa">Etapa 1 de 3: sobre você</p>
+      <div class="campo"><label for="f-nome">Nome e sobrenome</label><input id="f-nome" name="nome" type="text" autocomplete="name"></div>
+      <div class="duas">
+        <div class="campo"><label for="f-whats">WhatsApp com DDD</label><input id="f-whats" name="whats" type="tel" inputmode="tel" autocomplete="tel-national"></div>
+        <div class="campo"><label for="f-idade">Idade</label><input id="f-idade" name="idade" type="number" inputmode="numeric"></div>
+      </div>
+      <div class="campo"><label for="f-antes">Você já estudou inglês antes? Se sim, onde e por quanto tempo?</label><textarea id="f-antes" name="antes" rows="3"></textarea></div>
+      <button class="botao" type="submit">Continuar</button>
+      <p class="ficha__aviso">Suas respostas vão só para a Beatriz, pelo WhatsApp. Nada fica guardado neste site.</p>
+    </form>
+  </section>
+</main>
+
+<footer class="rodape">
+  <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#simbolo"/></svg>
+  <p class="rodape__nome">Beatriz Gomes Idiomas</p>
+  <p>Inglês online para adultos, com foco em conversação.</p>
+  <p><a href="https://www.instagram.com/teacher.beatrizgomes/" target="_blank" rel="noopener">@teacher.beatrizgomes</a> · <a href="mailto:beatrizelisgomes@gmail.com">beatrizelisgomes@gmail.com</a></p>
+  <p>© 2026 Beatriz Gomes Idiomas</p>
+  <div class="alpi-credito"><a class="alpi-credito__link" href="https://agenciaalpi.com.br/" target="_blank" rel="noopener" aria-label="Desenvolvido por Agência Alpi (abre em nova aba)"><span class="alpi-credito__txt">Desenvolvido por</span><span class="alpi-credito__selo"><svg class="alpi-credito__logo" viewBox="4 4 81 55" width="25" height="17" aria-hidden="true" focusable="false"><path fill="#d7fd62" d="M12.1 45.0C12 44.9 11.7 44.9 11.3 44.8C10.9 44.8 10.4 44.6 9.7 44.3C8.7 43.8 7.3 42.9 7.1 42.6C7 42.4 6.8 42.2 6.6 42.0C6.2 41.5 5.3 39.9 5.1 39.2C5 38.8 5 38.4 5 37.0C5 34.6 5 34.2 5.7 32.9C6.4 31.6 7.2 30.6 8.1 29.9C9 29.2 9.2 29.1 9.9 29.0C10.3 28.9 10.8 28.7 11.1 28.5C11.4 28.4 12 28.1 12.4 28.0C12.9 27.9 13.5 27.7 13.8 27.5C14.1 27.4 14.7 27.1 15.2 27.0C15.7 26.9 16.3 26.7 16.7 26.5C17 26.4 17.7 26.1 18.2 26.0C18.7 25.9 19.3 25.6 19.6 25.4C20.3 25.1 21.1 25 21.6 25.2C22.1 25.4 22.8 26.4 23.1 27.2C23.2 27.6 23.5 28.2 23.6 28.5C23.9 29.3 23.9 29.9 23.5 30.4C23.3 30.7 21.7 31.6 20.7 31.9C20.4 32 19.8 32.2 19.5 32.4C19.2 32.6 18.6 32.8 18.2 32.9C17.8 33.1 17.2 33.3 17 33.5C16.7 33.6 16.1 33.8 15.8 33.9C15.2 34.1 14.6 34.4 13.6 35.1C13.1 35.3 12.9 35.9 12.9 36.6C12.9 37.4 13.1 37.9 13.7 38.4C14.4 39 14.8 39.1 16.8 39.2C18.7 39.2 18.9 39.3 19.5 39.9C19.9 40.3 20 40.6 20 42.1C20 43.6 19.9 44 19.5 44.5C18.9 45 18.8 45 15.3 45.0C13.6 45 12.2 45 12.1 45.0ZM28.2 44.9C27.8 44.7 27.5 44.5 27.3 44.0C27.1 43.7 27.1 43.7 27.1 35.8C27 26.7 27.1 27.6 26.2 26.2C25.6 25.3 24.7 24.4 23.7 23.8C22.4 23.1 23 23.1 15.3 23.1L8.5 23 8.1 22.9C7.7 22.6 7.4 22.3 7.2 21.8C7.1 21.5 7.1 21.2 7.1 19.9C7.1 18.9 7.2 18.3 7.3 18.0C7.4 17.6 7.8 17.2 8.3 17.1C8.5 17 10.9 17 16.6 17.0C24.3 17 24.6 17 25.4 17.2C25.9 17.3 26.5 17.5 26.8 17.6C27 17.7 27.5 17.9 27.7 18.0C28 18.1 28.3 18.3 28.6 18.5C28.8 18.7 29.1 18.9 29.3 19.0C30.1 19.4 31.4 21 32.4 22.8C33.2 24.3 33.1 23.7 33.1 34.4C33.2 40.5 33.1 43.7 33.1 43.9C33 44.3 32.7 44.6 32.4 44.8C32 45 28.7 45.1 28.2 44.9Z"/><path fill="#f4f4f4" d="M46 57.4C45.3 57.3 44.8 56.8 44.5 56.3C44.4 56 44.4 54.8 44.4 37.6C44.3 24.9 44.4 19.1 44.4 18.8C44.5 18.3 45 17.6 45.4 17.3C45.6 17.1 45.7 17.1 47.8 17.1C50.4 17.1 50.6 17.1 51.1 17.6C51.4 17.9 51.8 18.7 51.8 18.9C51.8 19.2 52.2 19.5 52.4 19.5C52.6 19.5 53.4 19 53.9 18.5C54.1 18.4 54.7 18 55.4 17.7C57.8 16.6 60.7 16.1 62.8 16.6C63.2 16.7 64 16.8 64.5 16.9C65.2 17.1 65.5 17.2 66.4 17.6C66.9 17.9 67.4 18.1 67.5 18.1C67.5 18.1 67.7 18.2 68 18.4C68.2 18.6 68.6 18.9 68.8 19.0C69.5 19.5 71.6 21.6 71.9 22.2C72 22.5 72.3 22.9 72.5 23.1C72.7 23.4 72.9 23.8 73.1 24.2C73.2 24.6 73.5 25.2 73.6 25.6C73.8 26 73.9 26.5 74 26.9C74.1 27.3 74.1 27.8 74.2 28.1C74.4 28.9 74.5 30.9 74.5 31.7C74.4 32.7 74.1 34.7 73.9 35.5C73.8 36 73.7 36.4 73.5 36.8C73.3 37 73.1 37.4 73 37.7C72.9 38 72.7 38.4 72.6 38.6C72.4 38.8 72.2 39.3 72 39.6C71.7 40.2 71.5 40.4 70.4 41.6C69.6 42.3 68.9 43 68.8 43.1C68.6 43.2 68.3 43.4 68.2 43.5C68.1 43.6 67.5 44 66.9 44.3C66 44.7 65.6 44.9 64.7 45.1C64.1 45.2 63.4 45.4 63.1 45.5C62.4 45.6 60.5 45.7 59.7 45.6C59.3 45.5 58.3 45.3 57.6 45.2C56.6 44.9 56.2 44.8 55.8 44.5C55.5 44.3 55 44.1 54.8 44.0C54.5 43.9 54.1 43.7 53.9 43.5C52.9 42.7 52.4 42.5 52 42.8C51.9 43 51.9 43.3 51.8 49.6C51.8 55.5 51.8 56.1 51.7 56.4C51.5 56.7 51.1 57 50.7 57.3C50.3 57.5 50.2 57.5 48.3 57.5C47.2 57.5 46.1 57.5 46 57.4ZM36.4 44.9C35.8 44.8 35.4 44.3 35.3 43.6C35.2 43.3 35.2 37.7 35.2 25.0C35.2 6.9 35.2 6.9 35.4 6.6C35.8 5.9 36.8 5.6 39.3 5.7C41.4 5.7 41.6 5.8 42.1 6.4C42.7 7 42.7 5.7 42.6 25.4L42.6 43.3 42.3 44.0C41.8 45 41.9 45 39.1 45.0C37.8 45 36.6 45 36.4 44.9ZM77.2 44.9C76.8 44.7 76.5 44.5 76.3 44.0L76 43.6 76 31.0L76 18.4 76.3 18.0C76.5 17.7 76.7 17.5 77 17.3L77.4 17.1 79.8 17.1C82.7 17.1 82.6 17.1 83.1 18.0L83.5 18.7 83.5 31.0L83.5 43.4 83.2 43.9C82.9 44.5 82.6 44.8 82.2 44.9C81.6 45 77.6 45 77.2 44.9ZM61.3 38.9C62.1 38.7 63.4 38 64 37.6C65.5 36.1 65.7 35.9 66.2 34.8C66.5 34.2 66.8 33.5 66.8 33.3C67.1 32.5 67.1 29.5 66.8 28.7C66.8 28.5 66.6 28.2 66.5 28.0C66.4 27.8 66.2 27.4 66 27.0C65.9 26.7 65.6 26.2 65.4 26.0C65 25.4 63.6 24.1 63.5 24.1C63.4 24.1 63 23.9 62.4 23.6C61.3 23.1 60.8 23 59.5 23.0C58.1 23 57.4 23.2 56.2 23.7C55.2 24.2 55.2 24.3 54.2 25.2C53.2 26.2 53.1 26.3 52.6 27.4C52.1 28.4 52.1 28.5 51.9 29.5C51.9 30.2 51.8 30.8 51.9 31.6C51.9 33.1 52 33.6 52.3 34.2C52.5 34.4 52.7 34.9 52.9 35.2C53.1 35.8 53.4 36.1 54.2 36.8C55.1 37.7 55.1 37.8 56.2 38.3C57.6 39 58.3 39.1 59.9 39.0C60.3 39 61 38.9 61.3 38.9ZM78.7 13.8C78.1 13.7 77.3 13.2 76.7 12.6C76.1 12.1 76 11.9 75.7 11.2C75.2 10 75.2 9.5 75.8 8.1C76 7.5 76.1 7.3 76.6 6.8C77.1 6.2 77.3 6.1 78.1 5.8C79.2 5.3 79.7 5.3 80.5 5.4C81.2 5.6 82.3 6.1 82.5 6.3C82.8 6.5 83.6 7.5 83.8 7.9C84.2 8.7 84.1 10.8 83.7 11.5C83.3 12.3 82.7 12.8 82 13.3C81.6 13.5 81.1 13.7 80.9 13.8C80.5 13.9 79.3 13.9 78.7 13.8Z"/></svg></span></a></div>
+</footer>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="simbolo" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="#8d957e"/><path d="M19.5 26.5Q36 28.5 50 42.5Q64 28.5 80.5 26.5V69.5Q64 70.5 50 81.5Q36 70.5 19.5 69.5Z" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><circle cx="39" cy="55" r="3.3" fill="#fff"/><circle cx="50" cy="55" r="3.3" fill="#fff"/><circle cx="61" cy="55" r="3.3" fill="#fff"/></symbol></svg>
+</body>
+</html>
