@@ -1,0 +1,135 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>15 opções · Para quem são as aulas</title><link rel="stylesheet" href="../assets/css/site.css?v=37"><style>
+body{background:#d8d2c4;margin:0}
+.indice{position:sticky;top:0;z-index:5;background:var(--grafite);color:#f4ede3;padding:14px var(--lado);display:flex;gap:6px 14px;flex-wrap:wrap;align-items:center;font-size:.85rem}
+.indice b{margin-right:8px;color:#f4ede3}.indice a{color:#e9e2d6}
+.op{margin:0 auto 28px}
+.op__rot{max-width:var(--caixa);margin:0 auto;padding:28px var(--lado) 12px;display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
+.op__rot strong{font:800 1.3rem var(--titulo)}.op__rot span{color:#5b5650}
+.op__rot .op__n{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--verde);color:#f4ede3;font:800 .95rem var(--titulo)}
+.amostra{background:var(--areia-clara);padding:clamp(64px,8vw,104px) 0}
+.amostra.escura{background:var(--verde);color:#f4ede3}
+.cab{text-align:center;max-width:640px;margin:0 auto clamp(40px,6vw,64px)}
+.cab h2{font-size:clamp(2.2rem,4.2vw,3.5rem)}.cab p{margin:16px 0 0;color:var(--suave);font-size:1.12rem}
+.escura .cab h2{color:#f4ede3}.escura .cab p{color:#d9d2c6}
+q{quotes:"“" "”"}
+ol{list-style:none;margin:0;padding:0}
+b{font-family:var(--titulo);font-weight:800;color:var(--grafite)}
+/* 1 escada */
+.v1{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:end;max-width:900px;margin:0 auto}
+.v1 li{display:flex;flex-direction:column;justify-content:flex-end;gap:6px;padding:26px;border-radius:24px 24px 8px 8px;background:#fff}
+.v1 li:nth-child(1){min-height:190px}.v1 li:nth-child(2){min-height:250px;background:var(--salvia-clara)}.v1 li:nth-child(3){min-height:310px;background:var(--verde)}
+.v1 li:nth-child(3) *{color:#f4ede3}
+.v1 q{font-style:italic;color:var(--verde-2);margin-bottom:auto}.v1 b{font-size:1.4rem}.v1 span{color:var(--suave)}
+/* 2 trilho */
+.v2{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:960px;margin:0 auto}
+.v2::before{content:"";position:absolute;left:0;right:0;top:11px;height:2px;background:linear-gradient(90deg,var(--linha),var(--verde))}
+.v2 li{position:relative;display:flex;flex-direction:column;gap:6px}
+.v2 i{width:24px;height:24px;border-radius:50%;background:var(--areia-clara);border:2px solid var(--salvia);margin-bottom:18px}
+.v2 li:nth-child(2) i{background:var(--salvia);border-color:var(--salvia)}.v2 li:nth-child(3) i{background:var(--verde);border-color:var(--verde);box-shadow:0 0 0 6px rgba(58,66,50,.15)}
+.v2 b{font-size:1.4rem}.v2 span{color:var(--suave)}.v2 q{margin-top:12px;font-style:italic;color:var(--verde-2)}
+/* 3 chat */
+.v3{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
+.v3__linha{display:flex;align-items:center;gap:20px}
+.v3__linha:nth-child(2){padding-left:12%}.v3__linha:nth-child(3){padding-left:24%}
+.v3__bal{padding:14px 20px;border-radius:22px 22px 22px 6px;background:#fff;font-style:italic;font-size:1.1rem;color:var(--grafite);box-shadow:0 10px 24px -18px rgba(46,43,41,.5)}
+.v3__linha:nth-child(2) .v3__bal{background:var(--salvia-clara)}.v3__linha:nth-child(3) .v3__bal{background:var(--verde);color:#f4ede3;font-size:1.2rem}
+.v3__rot{display:flex;flex-direction:column}.v3__rot span{font-size:.9rem;color:var(--suave)}
+/* 4 numeros */
+.v4{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;max-width:960px;margin:0 auto}
+.v4 li{position:relative;padding-top:96px;display:flex;flex-direction:column;gap:6px}
+.v4 em{position:absolute;top:-10px;left:-4px;font:800 7rem/1 var(--titulo);font-style:normal;color:transparent;-webkit-text-stroke:1.5px var(--salvia);z-index:0}
+.v4 b,.v4 span,.v4 q{position:relative}.v4 b{font-size:1.5rem}.v4 span{color:var(--suave)}.v4 q{margin-top:10px;font-style:italic;color:var(--verde-2)}
+/* 5 abas */
+.v5{max-width:640px;margin:0 auto;text-align:center}.v5 input{position:absolute;opacity:0}
+.v5__abas{display:inline-flex;padding:6px;border-radius:999px;background:#fff;border:1.5px solid var(--linha);gap:4px}
+.v5__abas label{padding:12px 22px;border-radius:999px;font-weight:800;cursor:pointer;color:var(--suave);transition:background .2s,color .2s}
+#v5-0:checked~.v5__abas label[for=v5-0],#v5-1:checked~.v5__abas label[for=v5-1],#v5-2:checked~.v5__abas label[for=v5-2]{background:var(--verde);color:#f4ede3}
+#v5-0:focus-visible~.v5__abas label[for=v5-0],#v5-1:focus-visible~.v5__abas label[for=v5-1],#v5-2:focus-visible~.v5__abas label[for=v5-2]{outline:2px solid var(--verde);outline-offset:2px}
+.v5__p{display:none;margin-top:36px;flex-direction:column;gap:12px}
+#v5-0:checked~.v5__paineis .v5__p:nth-child(1),#v5-1:checked~.v5__paineis .v5__p:nth-child(2),#v5-2:checked~.v5__paineis .v5__p:nth-child(3){display:flex}
+.v5__p q{font:italic 600 clamp(1.6rem,3.4vw,2.4rem)/1.2 var(--texto);color:var(--verde)}.v5__p span{color:var(--suave)}
+/* 6 timeline */
+.v6{max-width:560px;margin:0 auto;border-left:2px solid var(--salvia);padding-left:34px;display:flex;flex-direction:column;gap:40px}
+.v6 li{position:relative;display:flex;flex-direction:column;gap:4px}
+.v6 li::before{content:"";position:absolute;left:-43px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--areia-clara);border:2px solid var(--verde)}
+.v6 li:nth-child(3)::before{background:var(--verde)}
+.v6 b{font-size:1.4rem}.v6 span{color:var(--suave)}.v6 q{margin-top:6px;font-style:italic;color:var(--verde-2)}
+/* 7 tipografia */
+.v7{max-width:900px;margin:0 auto;display:flex;flex-direction:column;gap:30px;text-align:center}
+.v7 q{display:block;font-style:italic;font-weight:600;color:var(--verde);letter-spacing:-.01em}
+.v7 li:nth-child(1) q{font-size:1.3rem;color:var(--logo)}.v7 li:nth-child(2) q{font-size:2rem;color:var(--verde-2)}.v7 li:nth-child(3) q{font-size:clamp(2.2rem,4.6vw,3.2rem)}
+.v7 p{margin:8px 0 0;color:var(--suave)}
+/* 8 marca-texto */
+.v8{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;max-width:980px;margin:0 auto}
+.v8 li{display:flex;flex-direction:column;gap:10px}.v8 b{font-size:1.4rem}
+.v8 q{font-style:italic;font-size:1.12rem;color:var(--grafite)}.v8 span{color:var(--suave)}
+.v8 mark{color:inherit;background:linear-gradient(transparent 55%,var(--areia) 55%) no-repeat;background-size:34% 100%;padding:0 2px}
+.v8 li:nth-child(2) mark{background-size:66% 100%}.v8 li:nth-child(3) mark{background-size:100% 100%}
+/* 9 bilhetes */
+.v9{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;max-width:940px;margin:0 auto}
+.v9 li{display:flex;flex-direction:column;gap:6px;padding:30px 26px;min-height:220px;box-shadow:0 18px 30px -22px rgba(46,43,41,.5);transition:transform .3s}
+.v9 li:nth-child(1){background:#fff;transform:rotate(-2deg)}.v9 li:nth-child(2){background:var(--salvia-clara);transform:rotate(1.5deg) translateY(10px)}.v9 li:nth-child(3){background:var(--areia);transform:rotate(-1deg)}
+.v9 li:hover{transform:none}
+.v9 q{font-style:italic;font-size:1.1rem;color:var(--verde);margin-bottom:auto}.v9 b{font-size:1.4rem}.v9 span{color:var(--suave)}
+/* 10 editorial */
+.v10{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,90px);align-items:start}
+.v10__lado p{margin:16px 0 0;color:var(--suave);font-size:1.1rem}.v10 h2{font-size:clamp(2.2rem,4.2vw,3.5rem)}
+.v10 ol li{display:grid;grid-template-columns:150px 1fr;gap:4px 20px;padding:22px 0;border-top:1.5px solid rgba(46,43,41,.16)}
+.v10 ol li:last-child{border-bottom:1.5px solid rgba(46,43,41,.16)}
+.v10 b{font-size:1.3rem;grid-row:span 2}.v10 span{color:var(--suave)}.v10 q{font-style:italic;color:var(--verde-2)}
+/* 11 pilulas */
+.v11{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.v11 li{display:grid;grid-template-columns:180px 1fr auto;align-items:center;gap:16px;padding:18px 28px;border-radius:999px;background:#fff;border:1.5px solid var(--linha)}
+.v11 li:nth-child(3){background:var(--verde);border-color:var(--verde)}.v11 li:nth-child(3) *{color:#f4ede3}
+.v11 b{font-size:1.2rem}.v11 span{color:var(--suave)}.v11 q{font-style:italic;color:var(--verde-2)}
+/* 12 flashcards */
+.v12{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:900px;margin:0 auto;perspective:1000px}
+.v12 li{height:220px;outline:none}
+.v12__in{position:relative;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.v12 li:hover .v12__in,.v12 li:focus .v12__in{transform:rotateY(180deg)}
+.v12__f,.v12__v{position:absolute;inset:0;backface-visibility:hidden;border-radius:22px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:24px;gap:6px}
+.v12__f{background:#fff;border:1.5px solid var(--linha)}.v12__f small{text-transform:uppercase;letter-spacing:.1em;font-size:.72rem;font-weight:800;color:var(--logo)}
+.v12__f b{font-size:1.6rem}.v12__f span{color:var(--suave)}
+.v12__v{background:var(--verde);transform:rotateY(180deg)}.v12__v q{font:italic 600 1.35rem/1.3 var(--texto);color:#f4ede3}
+/* 13 jornada */
+.v13{display:flex;align-items:stretch;justify-content:center;gap:0;max-width:1000px;margin:0 auto}
+.v13 li{flex:1;display:flex;flex-direction:column;gap:6px;padding:28px;border-radius:24px;background:#fff;border:1.5px solid var(--linha)}
+.v13 li+li{margin-left:56px;position:relative}
+.v13 li+li::before{content:"→";position:absolute;left:-44px;top:50%;transform:translateY(-50%);font:800 1.6rem var(--titulo);color:var(--logo)}
+.v13 b{font-size:1.35rem}.v13 span{color:var(--suave)}.v13 q{margin-top:12px;font-style:italic;color:var(--verde-2)}
+/* 14 citacoes */
+.v14{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;max-width:1000px;margin:0 auto}
+.v14 li{display:flex;flex-direction:column;gap:4px}
+.v14 q{display:block;position:relative;padding-top:46px;margin-bottom:18px;font:italic 600 1.45rem/1.25 var(--texto);color:var(--grafite);quotes:none}
+.v14 q::before{content:"“";position:absolute;top:-14px;left:-4px;font:800 5rem/1 var(--titulo);color:var(--salvia)}
+.v14 b{font-size:1.05rem;text-transform:uppercase;letter-spacing:.08em;color:var(--verde)}.v14 span{color:var(--suave)}
+/* 15 escura */
+.v15{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,56px);max-width:980px;margin:0 auto}
+.v15 li{display:flex;flex-direction:column;gap:6px;padding-top:22px;border-top:1.5px solid rgba(244,237,227,.25)}
+.v15 li:nth-child(3){border-top-color:var(--areia)}
+.v15 em{font:800 .9rem var(--titulo);font-style:normal;color:var(--areia);letter-spacing:.1em;margin-bottom:14px}
+.v15 q{font-style:italic;font-size:1.1rem;color:#e9e2d6;margin-bottom:16px}.v15 b{font-size:1.5rem;color:#f4ede3}.v15 span{color:#cfc7ba}
+@media (max-width:760px){
+ .v1,.v2,.v4,.v8,.v9,.v12,.v14,.v15,.v10{grid-template-columns:1fr}.v1 li{min-height:0!important}
+ .v2::before{display:none}.v3__linha{padding-left:0!important;flex-direction:column;align-items:flex-start;gap:8px}
+ .v11 li{grid-template-columns:1fr;border-radius:24px}.v13{flex-direction:column}.v13 li+li{margin:44px 0 0}.v13 li+li::before{content:"↓";left:50%;top:-38px;transform:translateX(-50%)}
+ .v10 ol li{grid-template-columns:1fr}.v10 b{grid-row:auto}.v5__abas label{padding:10px 14px}
+}
+</style></head><body>
+<nav class="indice"><b>15 opções · Para quem são as aulas</b><a href="#op1">01</a><a href="#op2">02</a><a href="#op3">03</a><a href="#op4">04</a><a href="#op5">05</a><a href="#op6">06</a><a href="#op7">07</a><a href="#op8">08</a><a href="#op9">09</a><a href="#op10">10</a><a href="#op11">11</a><a href="#op12">12</a><a href="#op13">13</a><a href="#op14">14</a><a href="#op15">15</a></nav>
+<section class="op" id="op1"><div class="op__rot"><span class="op__n">01</span><strong>Escada</strong><span>Três degraus que sobem: o nível cresce junto com o bloco.</span></div><div class="amostra"><div class="caixa"><div class="cab"><span class="pontos" aria-hidden="true"><i></i><i></i><i></i></span><h2>Para quem são as aulas</h2><p>Adultos que querem usar o inglês de verdade. Em que nível você está?</p></div><ol class="v1"><li><q lang="en">Hi! My name is…</q><b>Iniciante</b><span>Começando do zero</span></li><li><q lang="en">I like to travel and…</q><b>Básico</b><span>Já me comunico um pouco</span></li><li><q lang="en">Honestly, I think that…</q><b>Intermediário</b><span>Falo, mas quero confiança</span></li></ol></div></div></section>
+<section class="op" id="op2"><div class="op__rot"><span class="op__n">02</span><strong>Trilho</strong><span>Uma linha contínua com marcadores que ganham peso.</span></div><div class="amostra"><div class="caixa"><div class="cab"><span class="pontos" aria-hidden="true"><i></i><i></i><i></i></span><h2>Para quem são as aulas</h2><p>Adultos que querem usar o inglês de verdade. Em que nível você está?</p></div><ol class="v2"><li><i></i><b>Iniciante</b><span>Começando do zero</span><q lang="en">Hi! My name is…</q></li><li><i></i><b>Básico</b><span>Já me comunico um pouco</span><q lang="en">I like to travel and…</q></li><li><i></i><b>Intermediário</b><span>Falo, mas quero confiança</span><q lang="en">Honestly, I think that…</q></li></ol></div></div></section>
+<section class="op" id="op3"><div class="op__rot"><span class="op__n">03</span><strong>Conversa</strong><span>Cada nível vira uma mensagem: a frase cresce como numa conversa real.</span></div><div class="amostra"><div class="caixa"><div class="cab"><span class="pontos" aria-hidden="true"><i></i><i></i><i></i></span><h2>Para quem são as aulas</h2><p>Adultos que querem usar o inglês de verdade. Em que nível você está?</p></div><div class="v3"><div class="v3__linha"><div class="v3__bal" lang="en">Hi! My name is…</div><div class="v3__rot"><b>Iniciante</b><span>Começando do zero</span></div></div><div class="v3__linha"><div class="v3__bal" lang="en">I like to travel and…</div><div class="v3__rot"><b>Básico</b><span>Já me comunico um pouco</span></div></div><div class="v3__linha"><div class="v3__bal" lang="en">Honestly, I think that…</div><div class="v3__rot"><b>Intermediário</b><span>Falo, mas quero confiança</span></div></div></div></div></div></section>
+<section class="op" id="op4"><div class="op__rot"><span class="op__n">04</span><strong>Números grandes</strong><span>Numeração vazada ao fundo, texto limpo na frente.</span></div><div class="amostra"><div class="caixa"><div class="cab"><span class="pontos" aria-hidden="true"><i></i><i></i><i></i></span><h2>Para quem são as aulas</h2><p>Adultos que querem usar o inglês de verdade. Em que nível você está?</p></div><ol class="v4"><li><em aria-hidden="true">01</em><b>Iniciante</b><span>Começando do zero</span><q lang="en">Hi! My name is…</q></li><li><em aria-hidden="true">02</em><b>Básico</b><span>Já me comunico um pouco</span><q lang="en">I like to travel and…</q></li><li><em aria-hidden="true">03</em><b>Intermediário</b><span>Falo, mas quero confiança</span><q lang="en">Honestly, I think that…</q></li></ol></div></div></section>
+<section class="op" id="op5"><div class="op__rot"><span class="op__n">05</span><strong>Abas</strong><span>Interativo: a pessoa clica no nível e vê a frase. Ocupa pouco espaço.</span></div><div class="amostra"><div class="caixa"><div class="cab"><span class="pontos" aria-hidden="true"><i></i><i></i><i></i></span><h2>Para quem são as aulas</h2><p>Adultos que querem usar o inglês de verdade. Em que nível você está?</p></div><div class="v5"><input type="radio" name="v5" id="v5-0" checked><input type="radio" name="v5" id="v5-1"><input type="radio" name="v5" id="v5-2"><div class="v5__abas"><label for="v5-0">Iniciante</label><label for="v5-1">Básico</label><label for="v5-2">Intermediário</label></div><div class="v5__paineis"><div class="v5__p"><q lang="en">Hi! My name is…</q><span>Começando do zero</span></div><div class="v5__p"><q lang="en">I like to travel and…</q><span>Já me comunico um pouco</span></div><div class="v5__p"><q lang="en">Honestly, I think that…</q><span>Falo, mas quero confiança</span></div></div></div></div></div></section>
+<section class="op" id="op6"><div class="op__rot"><span class="op__n">06</span><strong>Linha do tempo</strong><span>Jornada vertical, do zero à confiança.</span></div><div class="amostra"><div class="caixa"><div class="cab"><span class="pontos" aria-hidden="true"><i></i><i></i><i></i></span><h2>Para quem são as aulas</h2><p>Adultos que querem usar o inglês de verdade. Em que nível você está?</p></div><ol class="v6"><li><b>Iniciante</b><span>Começando do zero</span><q lang="en">Hi! My name is…</q></li><li><b>Básico</b><span>Já me comunico um pouco</span><q lang="en">I like to travel and…</q></li><li><b>Intermediário</b><span>Falo, mas quero confiança</span><q lang="en">Honestly, I think that…</q></li></ol></div></div></section>
+<section class="op" id="op7"><div class="op__rot"><span class="op__n">07</span><strong>Frase que cresce</strong><span>Só tipografia: a frase em inglês aumenta de tamanho a cada nível.</span></div><div class="amostra"><div class="caixa"><div class="cab"><span class="pontos" aria-hidden="true"><i></i><i></i><i></i></span><h2>Para quem são as aulas</h2><p>Adultos que querem usar o inglês de verdade. Em que nível você está?</p></div><ol class="v7"><li><q lang="en">Hi! My name is…</q><p><b>Iniciante</b> · Começando do zero</p></li><li><q lang="en">I like to travel and…</q><p><b>Básico</b> · Já me comunico um pouco</p></li><li><q lang="en">Honestly, I think that…</q><p><b>Intermediário</b> · Falo, mas quero confiança</p></li></ol></div></div></section>
+<section class="op" id="op8"><div class="op__rot"><span class="op__n">08</span><strong>Marca-texto</strong><span>A frase recebe um grifo areia que fica mais longo a cada nível.</span></div><div class="amostra"><div class="caixa"><div class="cab"><span class="pontos" aria-hidden="true"><i></i><i></i><i></i></span><h2>Para quem são as aulas</h2><p>Adultos que querem usar o inglês de verdade. Em que nível você está?</p></div><ol class="v8"><li><b>Iniciante</b><q lang="en"><mark>Hi! My name is…</mark></q><span>Começando do zero</span></li><li><b>Básico</b><q lang="en"><mark>I like to travel and…</mark></q><span>Já me comunico um pouco</span></li><li><b>Intermediário</b><q lang="en"><mark>Honestly, I think that…</mark></q><span>Falo, mas quero confiança</span></li></ol></div></div></section>
+<section class="op" id="op9"><div class="op__rot"><span class="op__n">09</span><strong>Bilhetes</strong><span>Cartões levemente inclinados nas cores da marca, como anotações de aula.</span></div><div class="amostra"><div class="caixa"><div class="cab"><span class="pontos" aria-hidden="true"><i></i><i></i><i></i></span><h2>Para quem são as aulas</h2><p>Adultos que querem usar o inglês de verdade. Em que nível você está?</p></div><ol class="v9"><li><q lang="en">Hi! My name is…</q><b>Iniciante</b><span>Começando do zero</span></li><li><q lang="en">I like to travel and…</q><b>Básico</b><span>Já me comunico um pouco</span></li><li><q lang="en">Honestly, I think that…</q><b>Intermediário</b><span>Falo, mas quero confiança</span></li></ol></div></div></section>
+<section class="op" id="op10"><div class="op__rot"><span class="op__n">10</span><strong>Lista editorial</strong><span>Título à esquerda, níveis em linhas à direita, como um índice.</span></div><div class="amostra"><div class="caixa"><div class="v10"><div class="v10__lado"><span class="pontos" aria-hidden="true"><i></i><i></i><i></i></span><h2>Para quem são as aulas</h2><p>Adultos que querem usar o inglês de verdade. Em que nível você está?</p></div><ol><li><b>Iniciante</b><span>Começando do zero</span><q lang="en">Hi! My name is…</q></li><li><b>Básico</b><span>Já me comunico um pouco</span><q lang="en">I like to travel and…</q></li><li><b>Intermediário</b><span>Falo, mas quero confiança</span><q lang="en">Honestly, I think that…</q></li></ol></div></div></div></section>
+<section class="op" id="op11"><div class="op__rot"><span class="op__n">11</span><strong>Pílulas</strong><span>Faixas arredondadas largas, com o nível à esquerda e a frase à direita.</span></div><div class="amostra"><div class="caixa"><div class="cab"><span class="pontos" aria-hidden="true"><i></i><i></i><i></i></span><h2>Para quem são as aulas</h2><p>Adultos que querem usar o inglês de verdade. Em que nível você está?</p></div><ol class="v11"><li><b>Iniciante</b><span>Começando do zero</span><q lang="en">Hi! My name is…</q></li><li><b>Básico</b><span>Já me comunico um pouco</span><q lang="en">I like to travel and…</q></li><li><b>Intermediário</b><span>Falo, mas quero confiança</span><q lang="en">Honestly, I think that…</q></li></ol></div></div></section>
+<section class="op" id="op12"><div class="op__rot"><span class="op__n">12</span><strong>Flashcards</strong><span>Cartões de vocabulário: passe o mouse (ou toque) para virar e ver a frase.</span></div><div class="amostra"><div class="caixa"><div class="cab"><span class="pontos" aria-hidden="true"><i></i><i></i><i></i></span><h2>Para quem são as aulas</h2><p>Adultos que querem usar o inglês de verdade. Em que nível você está?</p></div><ol class="v12"><li tabindex="0"><div class="v12__in"><div class="v12__f"><small>nível</small><b>Iniciante</b><span>Começando do zero</span></div><div class="v12__v"><q lang="en">Hi! My name is…</q></div></div></li><li tabindex="0"><div class="v12__in"><div class="v12__f"><small>nível</small><b>Básico</b><span>Já me comunico um pouco</span></div><div class="v12__v"><q lang="en">I like to travel and…</q></div></div></li><li tabindex="0"><div class="v12__in"><div class="v12__f"><small>nível</small><b>Intermediário</b><span>Falo, mas quero confiança</span></div><div class="v12__v"><q lang="en">Honestly, I think that…</q></div></div></li></ol></div></div></section>
+<section class="op" id="op13"><div class="op__rot"><span class="op__n">13</span><strong>Jornada</strong><span>Etapas ligadas por setas, mostrando que dá para ir de um nível ao outro.</span></div><div class="amostra"><div class="caixa"><div class="cab"><span class="pontos" aria-hidden="true"><i></i><i></i><i></i></span><h2>Para quem são as aulas</h2><p>Adultos que querem usar o inglês de verdade. Em que nível você está?</p></div><ol class="v13"><li><b>Iniciante</b><span>Começando do zero</span><q lang="en">Hi! My name is…</q></li><li><b>Básico</b><span>Já me comunico um pouco</span><q lang="en">I like to travel and…</q></li><li><b>Intermediário</b><span>Falo, mas quero confiança</span><q lang="en">Honestly, I think that…</q></li></ol></div></div></section>
+<section class="op" id="op14"><div class="op__rot"><span class="op__n">14</span><strong>Citações</strong><span>As frases em inglês viram protagonistas, com aspas grandes.</span></div><div class="amostra"><div class="caixa"><div class="cab"><span class="pontos" aria-hidden="true"><i></i><i></i><i></i></span><h2>Para quem são as aulas</h2><p>Adultos que querem usar o inglês de verdade. Em que nível você está?</p></div><ol class="v14"><li><q lang="en">Hi! My name is…</q><b>Iniciante</b><span>Começando do zero</span></li><li><q lang="en">I like to travel and…</q><b>Básico</b><span>Já me comunico um pouco</span></li><li><q lang="en">Honestly, I think that…</q><b>Intermediário</b><span>Falo, mas quero confiança</span></li></ol></div></div></section>
+<section class="op" id="op15"><div class="op__rot"><span class="op__n">15</span><strong>Versão escura</strong><span>Mesma estrutura minimalista, em fundo verde-escuro para dar contraste na página.</span></div><div class="amostra escura"><div class="caixa"><div class="cab"><span class="pontos pontos--claro" aria-hidden="true"><i></i><i></i><i></i></span><h2>Para quem são as aulas</h2><p>Adultos que querem usar o inglês de verdade. Em que nível você está?</p></div><ol class="v15"><li><em>01</em><q lang="en">Hi! My name is…</q><b>Iniciante</b><span>Começando do zero</span></li><li><em>02</em><q lang="en">I like to travel and…</q><b>Básico</b><span>Já me comunico um pouco</span></li><li><em>03</em><q lang="en">Honestly, I think that…</q><b>Intermediário</b><span>Falo, mas quero confiança</span></li></ol></div></div></section>
+</body></html>

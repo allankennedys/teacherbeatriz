@@ -1,272 +1,252 @@
-/* Beatriz Gomes Idiomas: menu, topo e formulário de interesse (envio pelo WhatsApp). */
+/* Beatriz Gomes Idiomas: topo, menu, depoimentos e formulário de interesse (envio por e-mail). */
 (function () {
   'use strict';
 
-  var WHATSAPP = '5511967698918';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
-  /* ---------- ano no rodapé ---------- */
-  var ano = document.querySelector('[data-ano]');
-  if (ano) ano.textContent = String(new Date().getFullYear());
+  /* ano no rodapé */
+  var ano = $('[data-ano]');
+  if (ano) ano.textContent = new Date().getFullYear();
 
-  /* ---------- topo ---------- */
-  var topo = document.getElementById('topo');
-  function marcaRolagem() { topo.classList.toggle('rolou', window.scrollY > 8); }
+  /* topo: sombra ao rolar (só muda a classe quando o estado muda) */
+  var topo = $('#topo'), rolou = null;
+  function marcaRolagem() {
+    var r = window.scrollY > 8;
+    if (r !== rolou) { rolou = r; topo.classList.toggle('rolou', r); }
+  }
   marcaRolagem();
   window.addEventListener('scroll', marcaRolagem, { passive: true });
 
-  /* ---------- menu do celular ---------- */
-  var botaoMenu = document.querySelector('.menu-botao');
-  var menu = document.getElementById('menu');
-  function fechaMenu() {
-    menu.classList.remove('aberto');
-    botaoMenu.setAttribute('aria-expanded', 'false');
-    botaoMenu.querySelector('.sr').textContent = 'Abrir menu';
+  /* depoimentos: setas */
+  var trilho = $('.feedback__trilho');
+  if (trilho) $$('[data-depo]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var card = $('.depo', trilho);
+      trilho.scrollBy({ left: (card ? card.offsetWidth + 20 : trilho.clientWidth) * b.getAttribute('data-depo'), behavior: 'smooth' });
+    });
+  });
+
+  /* vantagens: aparecem ao rolar, só no celular */
+  if ('IntersectionObserver' in window && matchMedia('(max-width:760px)').matches && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
+    var revela = new IntersectionObserver(function (itens) {
+      itens.forEach(function (it) {
+        if (!it.isIntersecting) return;
+        var el = it.target;
+        el.classList.add('visivel');
+        revela.unobserve(el);
+        el.addEventListener('transitionend', function () { el.classList.remove('revela', 'visivel'); }, { once: true });
+      });
+    }, { threshold: .2, rootMargin: '0px 0px -40px 0px' });
+    $$('.vant').forEach(function (el) { el.classList.add('revela'); revela.observe(el); });
   }
-  botaoMenu.addEventListener('click', function () {
-    var abrir = !menu.classList.contains('aberto');
+
+  /* menu do celular */
+  var botaoMenu = $('.menu-botao'), menu = $('#menu');
+  function abreMenu(abrir) {
     menu.classList.toggle('aberto', abrir);
-    botaoMenu.setAttribute('aria-expanded', abrir ? 'true' : 'false');
-    botaoMenu.querySelector('.sr').textContent = abrir ? 'Fechar menu' : 'Abrir menu';
-  });
-  menu.addEventListener('click', function (e) { if (e.target.closest('a')) fechaMenu(); });
+    botaoMenu.setAttribute('aria-expanded', abrir);
+    $('.sr', botaoMenu).textContent = abrir ? 'Fechar menu' : 'Abrir menu';
+  }
+  botaoMenu.addEventListener('click', function () { abreMenu(!menu.classList.contains('aberto')); });
+  menu.addEventListener('click', function (e) { if (e.target.closest('a')) abreMenu(false); });
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && menu.classList.contains('aberto')) { fechaMenu(); botaoMenu.focus(); }
+    if (e.key === 'Escape' && menu.classList.contains('aberto')) { abreMenu(false); botaoMenu.focus(); }
   });
 
-  /* ---------- formulário ---------- */
-  var form = document.getElementById('interesse');
+  /* ---------- formulário: uma pergunta por vez ---------- */
+  var form = $('#interesse');
   if (!form) return;
-  var enviado = document.getElementById('enviado');
-  var etapas = Array.prototype.slice.call(form.querySelectorAll('.etapa'));
-  var barra = form.querySelector('.progresso__barra');
-  var info = form.querySelector('.etapa-info');
-  var bVoltar = form.querySelector('[data-voltar]');
-  var bAvancar = form.querySelector('[data-avancar]');
-  var bEnviar = form.querySelector('[data-enviar]');
-  var campoOutro = form.querySelector('.campo--outro');
-  var whats = form.querySelector('#f-whats');
-  var atual = 1;
-
-  var TIPOS = {
-    experimental: 'Agendar uma aula experimental',
-    nivel: 'Fazer o teste de nível',
-    espera: 'Entrar na lista de espera',
-    duvida: 'Tirar uma dúvida'
-  };
+  var pagina = $('#formulario'), enviado = $('#enviado');
+  var etapas = $$('.etapa', form);
+  var barra = $('.progresso__barra', form), info = $('.etapa-info', form);
+  var bVoltar = $('[data-anterior]', form), bAvancar = $('[data-avancar]', form), bEnviar = $('[data-enviar]', form);
+  var campoOutro = $('.campo--outro', form), whats = $('#f-whats', form);
+  var atual = 1, total = etapas.length;
   var FORMATOS = {
     individual: 'Aulas individuais (R$ 549 por mês)',
     grupo: 'Aulas em grupo, no máximo 4 alunos (R$ 319 por mês)'
   };
 
   function valor(nome) {
-    var el = form.querySelector('[name="' + nome + '"]:checked') || form.querySelector('[name="' + nome + '"]:not([type="radio"]):not([type="checkbox"])');
-    return el ? String(el.value).trim() : '';
+    var el = $('[name="' + nome + '"]:checked', form) || $('[name="' + nome + '"]:not([type=radio]):not([type=checkbox])', form);
+    return el ? el.value.trim() : '';
   }
   function marcados(nome) {
-    return Array.prototype.map.call(form.querySelectorAll('[name="' + nome + '"]:checked'), function (el) { return el.value; });
+    return $$('[name="' + nome + '"]:checked', form).map(function (el) { return el.value; });
   }
-  function modoDuvida() { return valor('tipo') === 'duvida'; }
-  function total() { return modoDuvida() ? 1 : etapas.length; }
-
-  function visivel(el) { return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length); }
 
   function mostraErro(nome, msg) {
-    var p = form.querySelector('[data-erro-de="' + nome + '"]');
-    if (p) { p.textContent = msg; if (!p.id) p.id = 'erro-' + nome; }
-    var campos = form.querySelectorAll('[name="' + nome + '"]');
-    Array.prototype.forEach.call(campos, function (c) {
-      if (msg) {
-        c.setAttribute('aria-invalid', 'true');
-        if (p) c.setAttribute('aria-describedby', p.id);
-      } else {
-        c.removeAttribute('aria-invalid');
-        c.removeAttribute('aria-describedby');
-      }
+    var p = $('[data-erro-de="' + nome + '"]', form);
+    if (p) { p.textContent = msg; p.id = 'erro-' + nome; }
+    $$('[name="' + nome + '"]', form).forEach(function (c) {
+      if (msg) { c.setAttribute('aria-invalid', 'true'); if (p) c.setAttribute('aria-describedby', p.id); }
+      else { c.removeAttribute('aria-invalid'); c.removeAttribute('aria-describedby'); }
     });
   }
 
   function confereCampo(el) {
-    var nome = el.name;
-    if (el.type === 'radio') {
-      return valor(nome) ? '' : 'Escolha uma opção.';
-    }
-    if (el.type === 'checkbox') {
-      return marcados(nome).length ? '' : 'Marque pelo menos uma opção.';
-    }
+    if (el.type === 'radio') return valor(el.name) ? '' : 'Escolha uma opção.';
+    if (el.type === 'checkbox') return marcados(el.name).length ? '' : 'Marque pelo menos uma opção.';
     var v = el.value.trim();
     if (!v) return 'Preencha este campo.';
-    if (nome === 'whats') {
-      var d = v.replace(/\D/g, '');
-      if (d.length < 10 || d.length > 13) return 'Confira o número, com DDD.';
-    }
-    if (nome === 'idade') {
-      var n = Number(v);
-      if (!(n >= 12 && n <= 110)) return 'Confira a idade.';
-    }
-    if (nome === 'nome' && v.split(/\s+/).length < 2) return 'Escreva nome e sobrenome.';
+    if (el.name === 'whats' && !/^\d{10,13}$/.test(v.replace(/\D/g, ''))) return 'Confira o número, com DDD.';
+    if (el.name === 'idade' && !(v >= 12 && v <= 110)) return 'Confira a idade.';
+    if (el.name === 'nome' && v.split(/\s+/).length < 2) return 'Escreva nome e sobrenome.';
     return '';
   }
 
-  /* confere os campos visíveis de um bloco; devolve o primeiro com erro */
-  function confereBloco(bloco) {
-    var primeiro = null;
-    var vistos = {};
-    var campos = bloco.querySelectorAll('input, textarea');
-    Array.prototype.forEach.call(campos, function (el) {
+  /* confere a pergunta atual; devolve o primeiro campo com erro */
+  function confereEtapa() {
+    var bloco = etapas[atual - 1], primeiro = null, vistos = {};
+    $$('input, textarea', bloco).forEach(function (el) {
       var nome = el.name;
       if (!nome || vistos[nome]) return;
-      var obrigatorio = el.required || bloco.querySelector('[name="' + nome + '"][required]') ||
-        (el.type === 'checkbox' && el.closest('[data-grupo]'));
-      var caixa = el.closest('.campo, .campo-grupo') || el;
-      if (!obrigatorio || !visivel(caixa)) return;
+      if (!(el.required || $('[name="' + nome + '"][required]', bloco) || el.closest('[data-grupo]'))) return;
       vistos[nome] = true;
       var msg = confereCampo(el);
       mostraErro(nome, msg);
       if (msg && !primeiro) primeiro = el;
     });
-    if (bloco.contains(form.querySelector('[name="origem"]')) && valor('origem') === 'Outro' && !valor('origem_outro')) {
+    if (valor('origem') === 'Outro' && bloco.contains(campoOutro) && !valor('origem_outro')) {
       mostraErro('origem', 'Conte como você conheceu a escola.');
-      if (!primeiro) primeiro = form.querySelector('#f-origem-outro');
+      primeiro = primeiro || $('#f-origem-outro', form);
     }
     return primeiro;
   }
 
   function vaiPara(n, focar) {
     atual = n;
-    etapas.forEach(function (et) { et.hidden = Number(et.getAttribute('data-etapa')) !== n; });
-    var t = total();
-    var ultima = n >= t;
+    etapas.forEach(function (et, i) { et.hidden = i !== n - 1; });
     bVoltar.hidden = n === 1;
-    bAvancar.hidden = ultima;
-    bEnviar.hidden = !ultima;
-    barra.style.width = (n / t * 100) + '%';
-    info.textContent = 'Etapa ' + n + ' de ' + t;
+    bAvancar.hidden = n >= total;
+    bEnviar.hidden = n < total;
+    barra.style.width = (n / total * 100) + '%';
+    info.textContent = 'Pergunta ' + n + ' de ' + total;
     if (focar) {
-      var titulo = etapas[n - 1].querySelector('.etapa__titulo');
-      titulo.setAttribute('tabindex', '-1');
-      titulo.focus({ preventScroll: true });
-      var y = form.getBoundingClientRect().top + window.scrollY - 96;
-      if (window.scrollY > y) window.scrollTo({ top: y, behavior: 'smooth' });
+      var alvo = $('input:checked, input, textarea', etapas[n - 1]);
+      if (alvo) alvo.focus({ preventScroll: true });
     }
   }
-
-  function aplicaModo() {
-    form.classList.toggle('modo-duvida', modoDuvida());
-    if (modoDuvida() && atual > 1) vaiPara(1, false); else vaiPara(atual, false);
+  function avanca() {
+    var ruim = confereEtapa();
+    if (ruim) ruim.focus(); else vaiPara(atual + 1, true);
   }
 
+  var auto;
   form.addEventListener('change', function (e) {
     var el = e.target;
-    if (el.name === 'tipo') { mostraErro('tipo', ''); aplicaModo(); }
     if (el.name === 'origem') {
       campoOutro.hidden = el.value !== 'Outro';
-      if (el.value === 'Outro') form.querySelector('#f-origem-outro').focus();
+      if (!campoOutro.hidden) $('#f-origem-outro', form).focus();
     }
-    if (el.getAttribute('aria-invalid') === 'true' && !confereCampo(el)) mostraErro(el.name, '');
+    if (el.getAttribute('aria-invalid') && !confereCampo(el)) mostraErro(el.name, '');
+    /* escolha única avança sozinha */
+    if (el.type === 'radio' && el.value !== 'Outro' && atual < total) {
+      clearTimeout(auto);
+      auto = setTimeout(avanca, 350);
+    }
   });
   form.addEventListener('input', function (e) {
     var el = e.target;
-    if (el.getAttribute('aria-invalid') === 'true' && !confereCampo(el)) mostraErro(el.name, '');
+    if (el === whats) {
+      var d = whats.value.replace(/\D/g, '').slice(0, 11);
+      whats.value = d.length > 7 ? '(' + d.slice(0, 2) + ') ' + d.slice(2, -4) + '-' + d.slice(-4)
+        : d.length > 2 ? '(' + d.slice(0, 2) + ') ' + d.slice(2) : d;
+    }
+    if (el.getAttribute('aria-invalid') && !confereCampo(el)) mostraErro(el.name, '');
     if (el.name === 'origem_outro' && el.value.trim()) mostraErro('origem', '');
   });
-
-  /* máscara simples do WhatsApp: (11) 91234-5678 */
-  whats.addEventListener('input', function () {
-    var d = whats.value.replace(/\D/g, '').slice(0, 11);
-    var f = d;
-    if (d.length > 2) f = '(' + d.slice(0, 2) + ') ' + d.slice(2);
-    if (d.length > 7) f = '(' + d.slice(0, 2) + ') ' + d.slice(2, d.length - 4) + '-' + d.slice(d.length - 4);
-    whats.value = f;
-  });
-
-  function confereTipo() {
-    if (valor('tipo')) return null;
-    mostraErro('tipo', 'Escolha o que você quer fazer.');
-    return form.querySelector('[name="tipo"]');
-  }
-
-  function confereEtapa() {
-    var t = confereTipo();
-    var b = confereBloco(etapas[atual - 1]);
-    return t || b;
-  }
-
-  bAvancar.addEventListener('click', function () {
-    var ruim = confereEtapa();
-    if (ruim) { ruim.focus(); return; }
-    vaiPara(atual + 1, true);
-  });
+  bAvancar.addEventListener('click', avanca);
   bVoltar.addEventListener('click', function () { vaiPara(atual - 1, true); });
 
-  function mensagem() {
-    var tipo = valor('tipo');
-    var l = [];
-    if (tipo === 'duvida') {
-      l.push('Olá, Beatriz! Vim pelo site e tenho uma dúvida.', '');
-      l.push('*Nome:* ' + valor('nome'));
-      l.push('*WhatsApp:* ' + valor('whats'), '');
-      l.push('*Dúvida:* ' + valor('duvida'));
-      return l.join('\n');
-    }
-    var origem = valor('origem') === 'Outro' ? 'Outro: ' + valor('origem_outro') : valor('origem');
-    l.push('Olá, Beatriz! Preenchi o formulário de interesse no site.', '');
-    l.push('*Quero:* ' + TIPOS[tipo], '');
-    l.push('*Nome:* ' + valor('nome'));
-    l.push('*WhatsApp:* ' + valor('whats'));
-    l.push('*Idade:* ' + valor('idade'));
-    l.push('*Já estudou inglês:* ' + valor('antes'), '');
-    l.push('*Horários possíveis:* ' + marcados('horarios').join(', '));
-    l.push('*Dias possíveis:* ' + marcados('dias').join(', '));
-    l.push('*Nível:* ' + valor('nivel'));
-    l.push('*Formato:* ' + (FORMATOS[valor('formato')] || ''), '');
-    l.push('*Objetivo:* ' + valor('objetivo'));
-    if (valor('extra')) l.push('*Algo importante:* ' + valor('extra'));
-    l.push('*Investimento:* ' + valor('investimento'));
-    l.push('*Como conheceu:* ' + origem);
-    return l.join('\n');
-  }
-
+  /* envio automático por e-mail (FormSubmit) */
+  var EMAIL = 'beatrizelisgomes@gmail.com', enviando = false, erroEnvio;
   form.addEventListener('submit', function (e) {
     e.preventDefault();
+    if (enviando) return;
+    if (atual < total) { avanca(); return; }
     var ruim = confereEtapa();
     if (ruim) { ruim.focus(); return; }
-    if (atual < total()) { vaiPara(atual + 1, true); return; }
-    var url = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(mensagem());
-    document.getElementById('enviado-link').href = url;
-    form.hidden = true;
-    enviado.hidden = false;
-    enviado.focus();
-    var janela = window.open(url, '_blank');
-    if (janela) { try { janela.opener = null; } catch (erro) { /* nada */ } }
-    else { window.location.href = url; }
+    if (!erroEnvio) {
+      erroEnvio = document.createElement('p');
+      erroEnvio.className = 'erro';
+      erroEnvio.setAttribute('role', 'alert');
+      $('.ficha__acoes', form).after(erroEnvio);
+    }
+    erroEnvio.textContent = '';
+    enviando = bEnviar.disabled = true;
+    bEnviar.textContent = 'Enviando...';
+    fetch('https://formsubmit.co/ajax/' + EMAIL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({
+        _subject: 'Novo formulário de interesse: ' + valor('nome'),
+        _template: 'table',
+        _captcha: 'false',
+        'Nome': valor('nome'),
+        'WhatsApp': valor('whats'),
+        'Idade': valor('idade'),
+        'Já estudou inglês': valor('antes'),
+        'Horários possíveis': marcados('horarios').join(', '),
+        'Dias possíveis': marcados('dias').join(', '),
+        'Nível': valor('nivel'),
+        'Formato': FORMATOS[valor('formato')] || '',
+        'Objetivo': valor('objetivo'),
+        'Algo importante': valor('extra') || '-',
+        'Investimento': valor('investimento'),
+        'Como conheceu': valor('origem') === 'Outro' ? 'Outro: ' + valor('origem_outro') : valor('origem')
+      })
+    }).then(function (r) {
+      return r.json().then(function (j) { if (!r.ok || String(j.success) !== 'true') throw new Error(); });
+    }).then(function () {
+      form.hidden = true;
+      enviado.hidden = false;
+      enviado.focus();
+    }, function () {
+      erroEnvio.textContent = 'Não foi possível enviar agora. Confira sua internet e tente de novo.';
+    }).then(function () {
+      enviando = bEnviar.disabled = false;
+      bEnviar.textContent = 'Enviar';
+    });
   });
 
-  enviado.querySelector('[data-recomecar]').addEventListener('click', function () {
+  $('[data-recomecar]', enviado).addEventListener('click', function () {
     form.reset();
     campoOutro.hidden = true;
-    Array.prototype.forEach.call(form.querySelectorAll('[aria-invalid]'), function (c) { mostraErro(c.name, ''); });
+    $$('[aria-invalid]', form).forEach(function (c) { mostraErro(c.name, ''); });
     enviado.hidden = true;
     form.hidden = false;
-    form.classList.remove('modo-duvida');
-    vaiPara(1, false);
-    form.querySelector('[name="tipo"]').focus();
+    vaiPara(1, true);
   });
 
-  /* botões do site que já escolhem uma opção do formulário */
+  /* ---------- formulário como página própria, sem recarregar ---------- */
+  var voltaPara = 0;
+  function mostraForm(sim) {
+    if (sim === !pagina.hidden) return;
+    if (sim) voltaPara = window.scrollY;
+    pagina.hidden = !sim;
+    document.body.classList.toggle('ver-form', sim);
+    window.scrollTo({ top: sim ? 0 : voltaPara, behavior: 'instant' });
+    if (sim) { var t = $('#titulo-form'); t.tabIndex = -1; t.focus({ preventScroll: true }); }
+  }
   document.addEventListener('click', function (e) {
     var a = e.target.closest('a[href="#formulario"]');
     if (!a) return;
-    var tipo = a.getAttribute('data-tipo');
-    var formato = a.getAttribute('data-formato');
-    if (tipo) {
-      var r = form.querySelector('[name="tipo"][value="' + tipo + '"]');
-      if (r) { r.checked = true; mostraErro('tipo', ''); aplicaModo(); }
-    }
-    if (formato) {
-      var f = form.querySelector('[name="formato"][value="' + formato + '"]');
-      if (f) { f.checked = true; mostraErro('formato', ''); }
-    }
+    e.preventDefault();
+    /* botões dos planos já marcam o formato */
+    var f = a.getAttribute('data-formato') && $('[name="formato"][value="' + a.getAttribute('data-formato') + '"]', form);
+    if (f) { f.checked = true; mostraErro('formato', ''); }
+    abreMenu(false);
+    if (location.hash !== '#formulario') history.pushState({ form: true }, '', '#formulario');
+    mostraForm(true);
   });
+  $('[data-voltar]', pagina).addEventListener('click', function () {
+    if (history.state && history.state.form) history.back();
+    else { history.replaceState(null, '', location.pathname + location.search); mostraForm(false); }
+  });
+  window.addEventListener('popstate', function () { mostraForm(location.hash === '#formulario'); });
 
   vaiPara(1, false);
+  if (location.hash === '#formulario') mostraForm(true);
 })();
